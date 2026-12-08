@@ -1,5 +1,6 @@
 import BrandLogo from "@/components/BrandLogo";
 import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/SiteFooter";
 import { siteConfig } from "@/lib/site";
 
 const features = [
@@ -211,12 +212,15 @@ export default function Home() {
             />
             <div>
               <p className="text-sm font-medium tracking-[0.18em] text-brand-red uppercase">
-                About
+                Company
               </p>
               <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                 About Flynk Up
               </h2>
               <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+                <p>
+                  {siteConfig.companyBlurb}
+                </p>
                 <p>
                   Flynk Up (also written Flynkup) is building the place where
                   people meet around play — a mobile-first social gaming
@@ -224,7 +228,7 @@ export default function Home() {
                   instantly.
                 </p>
                 <p>
-                  The brand promise is simple:{" "}
+                  Our brand promise is simple:{" "}
                   <strong className="font-semibold text-foreground">
                     Play · Share · Discover
                   </strong>
@@ -232,10 +236,10 @@ export default function Home() {
                   and compete through challenges and leaderboards.
                 </p>
                 <p>
-                  Creators are part of the roadmap too. Game Engine Studio will
-                  let makers design and publish titles into the same feed
-                  players already scroll — closing the loop from creation to
-                  play.
+                  Creators are part of the company roadmap too. Game Engine
+                  Studio will let makers design and publish titles into the same
+                  feed players already scroll — closing the loop from creation
+                  to play.
                 </p>
               </div>
             </div>
@@ -285,10 +289,10 @@ export default function Home() {
               Contact
             </p>
             <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Say hello
+              Contact the company
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              Questions, partnerships, press, or creator interest — reach the
+              For partnerships, press, support, or creator interest, email the
               Flynk Up team at{" "}
               <a
                 href={`mailto:${siteConfig.email}`}
@@ -302,30 +306,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-border px-5 py-8 sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <BrandLogo variant="icon" className="h-8 w-8" alt="" />
-            <p className="text-sm text-muted">
-              © {new Date().getFullYear()} {siteConfig.name}. {siteConfig.tagline}.
-            </p>
-          </div>
-          <nav className="flex flex-wrap gap-4 text-sm text-muted" aria-label="Footer">
-            <a href="#features" className="transition hover:text-foreground">
-              Features
-            </a>
-            <a href="#faq" className="transition hover:text-foreground">
-              FAQ
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="transition hover:text-foreground"
-            >
-              {siteConfig.email}
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
