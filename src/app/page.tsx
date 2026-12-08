@@ -1,4 +1,5 @@
 import BrandLogo from "@/components/BrandLogo";
+import HashScroll from "@/components/HashScroll";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import { siteConfig } from "@/lib/site";
@@ -79,6 +80,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
+      <HashScroll />
       <Navbar />
 
       <main>

@@ -2,20 +2,26 @@
 
 import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
+import { isInPageHashLink } from "@/lib/navigation";
 
 export default function PageLoader() {
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
+    let exitTimer = 0;
+
     const finish = () => {
       setExiting(true);
-      window.setTimeout(() => setVisible(false), 420);
+      exitTimer = window.setTimeout(() => setVisible(false), 420);
     };
 
     if (document.readyState === "complete") {
       const t = window.setTimeout(finish, 280);
-      return () => window.clearTimeout(t);
+      return () => {
+        window.clearTimeout(t);
+        window.clearTimeout(exitTimer);
+      };
     }
 
     window.addEventListener("load", finish, { once: true });
@@ -23,29 +29,58 @@ export default function PageLoader() {
     return () => {
       window.removeEventListener("load", finish);
       window.clearTimeout(fallback);
+      window.clearTimeout(exitTimer);
     };
   }, []);
 
   useEffect(() => {
+    const hide = () => {
+      setExiting(true);
+      window.setTimeout(() => setVisible(false), 280);
+    };
+
     const onNavigate = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a");
       if (!anchor) return;
 
       const href = anchor.getAttribute("href");
-      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) {
+      if (
+        !href ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        href.startsWith("http://") ||
+        href.startsWith("https://") ||
+        isInPageHashLink(href)
+      ) {
         return;
       }
-      if (anchor.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey) {
+      if (anchor.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
+      }
+
+      try {
+        const next = new URL(href, window.location.href);
+        const current = new URL(window.location.href);
+        if (next.pathname === current.pathname && next.search === current.search) {
+          return;
+        }
+      } catch {
+        /* continue */
       }
 
       setVisible(true);
       setExiting(false);
     };
 
+    window.addEventListener("pageshow", hide);
+    window.addEventListener("popstate", hide);
     document.addEventListener("click", onNavigate);
-    return () => document.removeEventListener("click", onNavigate);
+    return () => {
+      window.removeEventListener("pageshow", hide);
+      window.removeEventListener("popstate", hide);
+      document.removeEventListener("click", onNavigate);
+    };
   }, []);
 
   if (!visible) return null;

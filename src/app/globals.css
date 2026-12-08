@@ -53,12 +53,31 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
+}
+
+/* Smooth theme switch — enabled briefly via .theme-animating */
+html.theme-animating,
+html.theme-animating body,
+html.theme-animating body * {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease !important;
 }
 
 h1,
@@ -168,5 +187,11 @@ h3,
 
   .page-loader {
     transition: none;
+  }
+
+  html.theme-animating,
+  html.theme-animating body,
+  html.theme-animating body * {
+    transition: none !important;
   }
 }

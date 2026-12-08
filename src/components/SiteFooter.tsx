@@ -10,8 +10,10 @@ const productLinks = [
 
 const companyLinks = [
   { href: "/#about", label: "About" },
+  { href: "/privacy-center", label: "Privacy Center" },
+  { href: "/terms", label: "Terms of Service" },
   { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/cookies", label: "Cookies Policy" },
   { href: `mailto:${siteConfig.email}`, label: siteConfig.email },
 ] as const;
 
@@ -53,9 +55,9 @@ export default function SiteFooter() {
 
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
-            Company
+            Legal & privacy
           </p>
-          <nav className="mt-4 flex flex-col gap-2.5 text-sm" aria-label="Company">
+          <nav className="mt-4 flex flex-col gap-2.5 text-sm" aria-label="Legal and privacy">
             {companyLinks.map((link) => (
               <a
                 key={link.href}
@@ -74,17 +76,17 @@ export default function SiteFooter() {
           © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
         </p>
         <div className="flex flex-wrap gap-4">
-          <a href="/privacy" className="transition hover:text-foreground">
-            Privacy
+          <a href="/privacy-center" className="transition hover:text-foreground">
+            Privacy Center
           </a>
           <a href="/terms" className="transition hover:text-foreground">
-            Terms
+            Terms of Service
           </a>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="transition hover:text-foreground"
-          >
-            {siteConfig.email}
+          <a href="/privacy" className="transition hover:text-foreground">
+            Privacy Policy
+          </a>
+          <a href="/cookies" className="transition hover:text-foreground">
+            Cookies
           </a>
         </div>
       </div>

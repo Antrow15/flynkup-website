@@ -15,16 +15,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteUrl}/privacy-center`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteUrl}/privacy`,
       lastModified,
       changeFrequency: "yearly",
-      priority: 0.4,
+      priority: 0.5,
+    },
+    {
+      url: `${siteUrl}/cookies`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
     {
       url: `${siteUrl}/terms`,
       lastModified,
       changeFrequency: "yearly",
-      priority: 0.4,
+      priority: 0.5,
     },
   ];
 }

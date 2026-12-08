@@ -4,6 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import BrandLogo from "./BrandLogo";
 import ThemeToggle from "./ThemeToggle";
+import { scrollToHash } from "@/lib/navigation";
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -16,7 +17,7 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const onHome = pathname === "/";
+  const onHome = pathname === "/" || pathname === "";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -36,17 +37,15 @@ export default function Navbar() {
     hash: string,
   ) {
     if (!onHome) {
+      // Allow full navigation to `/#section` so the home page can scroll on load.
       setOpen(false);
       return;
     }
 
     event.preventDefault();
     setOpen(false);
-    const target = document.querySelector(hash);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", hash);
-    }
+    scrollToHash(hash, "smooth");
+    window.history.pushState(null, "", hash === "#home" ? "/" : hash);
   }
 
   return (
@@ -59,8 +58,11 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
-          href={resolveHref("#home")}
-          onClick={(e) => handleNavClick(e, "#home")}
+          href={onHome ? "#home" : "/"}
+          onClick={(e) => {
+            if (onHome) handleNavClick(e, "#home");
+            else setOpen(false);
+          }}
           className="flex items-center"
           aria-label="Flynk Up home"
         >
@@ -82,6 +84,12 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/privacy-center"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition hover:bg-surface-soft hover:text-foreground"
+          >
+            Privacy Center
+          </a>
           <div className="ml-2">
             <ThemeToggle />
           </div>
@@ -121,18 +129,32 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="/privacy"
+              href="/privacy-center"
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-soft hover:text-foreground"
             >
-              Privacy
+              Privacy Center
             </a>
             <a
               href="/terms"
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-soft hover:text-foreground"
             >
-              Terms
+              Terms of Service
+            </a>
+            <a
+              href="/privacy"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-soft hover:text-foreground"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/cookies"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-soft hover:text-foreground"
+            >
+              Cookies Policy
             </a>
           </div>
         </div>
