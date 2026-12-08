@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `In-depth Privacy Policy for ${siteConfig.name}: data we collect, how we use it to improve free apps, sharing, cookies, rights, and worldwide processing.`,
+  description: `Full Privacy Policy for ${siteConfig.name}: social gaming data, moderation, violence-related safety processing, E2EE, rights, and worldwide transfers.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -18,29 +18,31 @@ export default function PrivacyPage() {
       overview={
         <>
           <p>
-            This Privacy Policy applies to Flynk Up services (the “Services”), which include
-            our websites, apps, software, features, and related products that link to this
-            Policy. The Services are operated by {siteConfig.legalName} (“Flynk Up”, “we”,
-            “us”, or “our”).
+            This Privacy Policy explains how {siteConfig.legalName} (“Flynk Up”, “we”, “us”,
+            or “our”) collects, uses, shares, retains, and protects personal information when
+            you use our free websites, apps, games, social features, and related services
+            (the “Services”). It applies worldwide to users and visitors of Products that
+            link to this Policy.
           </p>
           <p>
-            We are committed to protecting your privacy. This Policy explains how we collect,
-            use, share, retain, and otherwise process personal information in connection with
-            our free Services offered worldwide. Capitalized terms not defined here have the
-            meaning given in the{" "}
+            Flynk Up is a social gaming platform. That means we process account data, social
+            graph data, gameplay telemetry, messages metadata, device data, and — where needed
+            for safety — signals used to detect abuse, cheating, illegal Content, and real-world
+            harm. Some games may include violent or mature themes; related safety and age-gating
+            systems may process data to apply warnings, restrictions, or enforcement.
+          </p>
+          <p>
+            By using the Services you agree to this Policy together with our{" "}
             <a href="/terms" className="font-medium text-brand-red underline-offset-4 hover:underline">
               Terms of Service
-            </a>
-            .
-          </p>
-          <p>
-            For a map of all privacy materials, visit the{" "}
-            <a href="/privacy-center" className="font-medium text-brand-red underline-offset-4 hover:underline">
-              Privacy Center
-            </a>
-            . Cookie details are in the{" "}
+            </a>{" "}
+            and{" "}
             <a href="/cookies" className="font-medium text-brand-red underline-offset-4 hover:underline">
               Cookies Policy
+            </a>
+            . For a plain-language map of documents, open the{" "}
+            <a href="/privacy-center" className="font-medium text-brand-red underline-offset-4 hover:underline">
+              Privacy Center
             </a>
             .
           </p>
@@ -48,267 +50,380 @@ export default function PrivacyPage() {
       }
       sections={[
         {
-          title: "Agreement and who this covers",
+          id: "controller",
+          title: "Who is responsible",
           body: (
             <>
               <p>
-                By using Flynk Up, creating an account, or continuing after we post updates,
-                you agree to this Privacy Policy together with the Terms of Service and
-                Cookies Policy. If you do not agree, do not use the Services.
+                The data controller for the Services is {siteConfig.legalName}. Privacy and
+                data-rights requests: <LegalMail />.
               </p>
               <p>
-                This Policy covers users and visitors of our website and apps worldwide. It
-                does not cover independent third-party sites, stores, or games we do not
-                control.
+                If we appoint a local representative or data protection officer where law
+                requires, we will publish those contact details in the Privacy Center or this
+                Policy.
               </p>
             </>
           ),
         },
         {
+          id: "scope",
+          title: "Scope and free Services",
+          body: (
+            <p>
+              This Policy covers personal data processed in connection with Flynk Up’s free
+              core Services. There is no paid app requirement to use the main platform. We
+              still process data that is necessary to run a free social gaming product
+              securely, personalize discovery, prevent abuse, enforce bans, and improve
+              features. This Policy does not cover independent third-party websites, app
+              stores, or games we do not control.
+            </p>
+          ),
+        },
+        {
+          id: "collect",
           title: "Information we collect",
           body: (
             <p>
-              We collect information in three ways: information you provide, information
-              collected automatically, and information from other sources.
+              We collect information you provide, information collected automatically, and
+              information from other sources.
             </p>
           ),
           subsections: [
             {
-              title: "Information you provide",
+              title: "Account and profile data",
               body: (
-                <ul className="list-disc space-y-2 pl-5">
-                  <li>
-                    <strong className="font-semibold text-foreground">Account information</strong> —
-                    username, display name, email, password (stored in protected form), avatar,
-                    bio, birth date or age signals where collected, and profile settings.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">User content</strong> —
-                    posts, comments, profile media, game uploads or studio assets, challenge
-                    content, and other materials you create or publish.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Messages</strong> —
-                    messaging metadata (for example participants, timestamps, delivery state).
-                    Where end-to-end encryption is enabled for chats, message contents are
-                    encrypted so Flynk Up cannot read them in transit or at rest in that
-                    encrypted form; we may still process metadata needed to deliver the service.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Communications</strong> —
-                    support emails, partnership inquiries, and feedback you send to{" "}
-                    <LegalMail />.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Preferences</strong> —
-                    notification, privacy, and theme settings.
-                  </li>
-                </ul>
+                <p>
+                  Username, display name, email address, password (stored using protected
+                  hashing), avatar/cover images, bio, website links, birth date or age signals
+                  where collected, gender if you choose to provide it, language, and privacy
+                  settings (public/private profile, notification preferences).
+                </p>
               ),
             },
             {
-              title: "Automatically collected information",
+              title: "Social and community data",
               body: (
-                <ul className="list-disc space-y-2 pl-5">
-                  <li>
-                    <strong className="font-semibold text-foreground">Usage data</strong> —
-                    games played, feed interactions, likes, follows, challenges, leaderboard
-                    activity, session length, feature use, and crash/diagnostic events.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Device and technical data</strong> —
-                    device model, OS, app version, browser, language, IP address, approximate
-                    network info, time zone, identifiers we assign, and performance metrics.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Approximate location</strong> —
-                    derived from IP or device settings; precise location only if you grant
-                    permission for a feature that needs it.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-foreground">Cookies and similar technologies</strong> —
-                    as described in the Cookies Policy (session and persistent cookies, local
-                    storage, SDKs, pixels where used).
-                  </li>
-                </ul>
+                <p>
+                  Friends/follows, follow requests, blockers, profile visits where featured,
+                  comments, likes, bookmarks, shares, reports you submit, and appeal
+                  submissions related to enforcement actions.
+                </p>
+              ),
+            },
+            {
+              title: "Gameplay and competition data",
+              body: (
+                <p>
+                  Games opened or completed, session length, scores, challenge invites and
+                  results, leaderboard placements, play streaks, crash events tied to a
+                  session, and anti-cheat / integrity signals (for example abnormal input
+                  patterns or client integrity checks where implemented).
+                </p>
+              ),
+            },
+            {
+              title: "User Content and creator uploads",
+              body: (
+                <p>
+                  Posts, media, game packages or studio assets, captions, and related
+                  metadata (creation time, format, file size). We may scan or analyze User
+                  Content and Game Content for malware, policy violations, age-appropriateness,
+                  violent/illegal material, and copyright abuse using automated tools and
+                  human review.
+                </p>
+              ),
+            },
+            {
+              title: "Messages",
+              body: (
+                <p>
+                  Participant IDs, timestamps, delivery/read state, device identifiers used
+                  for delivery, and report metadata. Where end-to-end encryption is enabled,
+                  message bodies are encrypted so we cannot read plaintext contents in normal
+                  operation; encryption does not prevent account-level enforcement based on
+                  reports, metadata, or legal process.
+                </p>
+              ),
+            },
+            {
+              title: "Device, log, and technical data",
+              body: (
+                <p>
+                  IP address, device model, OS version, app version, browser type, language,
+                  time zone, network type, crash logs, diagnostics, referrer URLs, and
+                  identifiers we assign to your account or installation.
+                </p>
+              ),
+            },
+            {
+              title: "Approximate location",
+              body: (
+                <p>
+                  Derived from IP address or device settings. Precise location is collected
+                  only if you grant permission for a feature that needs it, and you may revoke
+                  permission in device settings.
+                </p>
+              ),
+            },
+            {
+              title: "Cookies and similar technologies",
+              body: (
+                <p>
+                  As described in the Cookies Policy: essential auth/security cookies,
+                  preference cookies (including theme), analytics cookies, and similar SDKs or
+                  local storage keys.
+                </p>
+              ),
+            },
+            {
+              title: "Safety, violence, and enforcement data",
+              body: (
+                <p>
+                  Reports about threats, harassment, real-world violence incitement, illegal
+                  Content, or misuse of violent Game Content; moderator notes; strike/ban
+                  history; evidence preserved for investigations; and outputs of automated
+                  classifiers that detect policy-violating material (including prohibited
+                  violent or sexual Content). Entertainment violence inside allowed games is
+                  not by itself treated as prohibited Content, but related age gates and
+                  labels may rely on classification data.
+                </p>
               ),
             },
             {
               title: "Information from other sources",
               body: (
                 <ul className="list-disc space-y-2 pl-5">
-                  <li>Third-party sign-in providers if you choose to link them</li>
-                  <li>App stores and platform partners required to distribute the app</li>
-                  <li>Security, anti-abuse, and analytics vendors that help operate the Services</li>
-                  <li>Public sources or other users when you are mentioned in content or reports</li>
+                  <li>Third-party login providers if you choose to link them</li>
+                  <li>App stores and OS platforms required for distribution</li>
+                  <li>Security, anti-abuse, analytics, and hosting vendors</li>
+                  <li>Other users (tags, mentions, reports) and public sources</li>
+                  <li>Legal authorities when they provide information lawfully</li>
                 </ul>
               ),
             },
           ],
         },
         {
-          title: "How we use your information",
+          id: "use",
+          title: "How we use information",
           body: (
             <>
-              <p>We use the information we collect to:</p>
+              <p>We use personal data to:</p>
               <ul className="list-disc space-y-2 pl-5">
-                <li>Operate and administer the free Services (accounts, feed, play, social features)</li>
-                <li>Personalize content, recommendations, and discovery</li>
+                <li>Create and manage accounts and authenticate sessions</li>
+                <li>Provide the playable feed, social graph, challenges, and leaderboards</li>
+                <li>Personalize recommendations and discovery of games and people</li>
                 <li>
-                  Improve, optimize, research, and improvise the Products — including ranking,
-                  performance, reliability, studio tools, and new features
+                  Improve, research, test, and improvise the Products (performance, ranking,
+                  studio tools, UX, and new features)
                 </li>
-                <li>Enable social functions (friends, follows, challenges, leaderboards)</li>
+                <li>Enable messaging and notification delivery</li>
+                <li>
+                  Moderate Content and enforce the Terms — including bans for illegal
+                  activity, real-world violent threats, hate, exploitation, cheating, and
+                  other prohibited conduct
+                </li>
+                <li>
+                  Apply age gates, mature-content labels, and safety interventions related to
+                  violent or mature Game Content
+                </li>
+                <li>Detect fraud, spam, malware, and account takeover</li>
+                <li>Measure Service health and debug failures</li>
                 <li>Communicate service notices and respond to support</li>
-                <li>Detect fraud, cheating, spam, abuse, and security incidents</li>
-                <li>Enforce the Terms of Service and protect community safety</li>
-                <li>Comply with law and defend legal rights</li>
-                <li>Create aggregated or de-identified insights that do not identify you</li>
+                <li>Comply with law and establish, exercise, or defend legal claims</li>
+                <li>Create aggregated or de-identified statistics</li>
               </ul>
-              <p>
-                By using the free Services, you acknowledge that product improvement and
-                improvisation based on usage and related data is a core processing purpose.
-              </p>
             </>
           ),
         },
         {
-          title: "Legal bases (where applicable)",
+          id: "legal-bases",
+          title: "Legal bases (where GDPR/UK GDPR or similar apply)",
           body: (
             <ul className="list-disc space-y-2 pl-5">
-              <li>Performance of our contract with you (providing the Services)</li>
-              <li>Legitimate interests (security, improvement, analytics, abuse prevention, personalization)</li>
-              <li>Consent where required (certain cookies, optional permissions)</li>
-              <li>Legal obligations</li>
+              <li>
+                <strong className="font-semibold text-foreground">Contract</strong> — providing
+                the Services you request
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">Legitimate interests</strong> —
+                security, product improvement, personalization, anti-cheat, abuse prevention,
+                and keeping the community safe (balanced against your rights)
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">Consent</strong> — optional
+                cookies, precise location, marketing emails where required, or other
+                consent-based features
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">Legal obligation</strong> —
+                responding to lawful requests and mandatory retention
+              </li>
+              <li>
+                <strong className="font-semibold text-foreground">Vital interests</strong> —
+                rare cases involving imminent risk of serious harm
+              </li>
             </ul>
           ),
         },
         {
+          id: "sharing",
           title: "How we share information",
           body: (
             <>
-              <p>
-                We do not sell your personal information. We may share information as follows:
-              </p>
+              <p>We do not sell your personal information. We may share data with:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong className="font-semibold text-foreground">Service providers</strong> —
-                  hosting, storage, analytics, messaging infrastructure, security, customer
-                  support, and similar vendors under contracts that limit their use of data
+                  cloud hosting, storage, CDN, analytics, crash reporting, email delivery,
+                  customer support tooling, security vendors
                 </li>
                 <li>
                   <strong className="font-semibold text-foreground">Other users</strong> —
-                  profile and activity you make visible through social and gameplay features
+                  information you make visible (profile, public gameplay activity, comments)
                 </li>
                 <li>
-                  <strong className="font-semibold text-foreground">Legal and safety</strong> —
-                  when required by law or to protect Flynk Up, users, or the public
+                  <strong className="font-semibold text-foreground">Safety partners / authorities</strong> —
+                  when required by law or to prevent serious harm, exploitation, or violent crime
+                </li>
+                <li>
+                  <strong className="font-semibold text-foreground">Professional advisers</strong> —
+                  lawyers, auditors, insurers under confidentiality
                 </li>
                 <li>
                   <strong className="font-semibold text-foreground">Business transfers</strong> —
-                  if we merge, reorganize, or transfer assets, data may move under continued
-                  protections
+                  merger, acquisition, financing, or sale of assets
                 </li>
               </ul>
             </>
           ),
         },
         {
+          id: "international",
           title: "International transfers",
           body: (
             <p>
-              Flynk Up is available worldwide. Information may be processed in countries
-              other than where you live. Where required, we use appropriate safeguards for
-              cross-border transfers. Using the Services means you understand that global
-              operation may involve such processing.
+              Flynk Up operates worldwide. Your data may be processed in countries other than
+              your own, including countries that may have different data-protection standards.
+              Where required, we use appropriate safeguards (such as contractual clauses) for
+              cross-border transfers.
             </p>
           ),
         },
         {
+          id: "retention",
           title: "Retention",
           body: (
-            <p>
-              We retain personal data only as long as needed for the purposes in this Policy:
-              providing the free Services, improving products, resolving disputes, enforcing
-              agreements, and meeting legal duties. When no longer needed, we delete or
-              de-identify data where practical. Backups may persist for a limited period.
-              Safety, fraud, or legal holds may require longer retention in specific cases.
-            </p>
-          ),
-        },
-        {
-          title: "Security",
-          body: (
-            <p>
-              We use administrative, technical, and organizational measures designed to
-              protect personal data. No method of transmission or storage is completely
-              secure. Protect your password and device access. Report suspected unauthorized
-              access to <LegalMail />.
-            </p>
-          ),
-        },
-        {
-          title: "Children",
-          body: (
-            <p>
-              The Services are not directed to children under 13 (or the higher minimum age
-              in your country). We do not knowingly collect personal data from children below
-              that age. If you believe a child provided data, contact <LegalMail /> and we
-              will take appropriate steps.
-            </p>
-          ),
-        },
-        {
-          title: "Your rights and choices",
-          body: (
             <>
+              <p>We keep data only as long as needed for the purposes above, including:</p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>Account data — for the life of the account, then deletion/de-identification within a reasonable period</li>
+                <li>Gameplay and logs — for product operation, anti-abuse, and analytics windows</li>
+                <li>Ban and safety records — as needed to prevent evasion and meet legal duties</li>
+                <li>Backup copies — for a limited disaster-recovery period</li>
+              </ul>
               <p>
-                Depending on your location, you may have rights to access, correct, delete,
-                export, or restrict processing of personal data; object to certain processing;
-                and withdraw consent where processing is consent-based. Some regions also
-                provide rights related to automated decision-making or “do not sell/share”
-                signals — we do not sell personal information.
-              </p>
-              <p>
-                To exercise rights, email <LegalMail />. We may need to verify your request.
-                You can also manage certain settings in-app, revoke device permissions, or
-                delete the app. Cookie controls are described in the Cookies Policy.
+                Exact periods vary by data type and legal requirements. When no longer needed,
+                we delete or de-identify data where practical.
               </p>
             </>
           ),
         },
         {
-          title: "Cookies and similar technologies",
+          id: "security",
+          title: "Security",
           body: (
             <p>
-              We use cookies and similar technologies to operate the Services, keep you signed
-              in, remember preferences (including theme), measure usage, and improve the
-              Products. See the{" "}
-              <a href="/cookies" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                Cookies Policy
-              </a>{" "}
-              for full details and controls.
+              We use technical and organizational measures designed to protect personal data
+              (access controls, encryption in transit where appropriate, hashed passwords,
+              monitoring). No system is perfectly secure. You must protect your credentials
+              and device. Report suspected breaches affecting your account to <LegalMail />.
             </p>
           ),
         },
         {
+          id: "children",
+          title: "Children and teens",
+          body: (
+            <p>
+              The Services are not directed to children under 13 (or the higher minimum age
+              in your country). We do not knowingly collect personal data from children below
+              that age. Teens above the minimum age may still see Game Content with fantasy or
+              competitive violence depending on product design and local rules; parents/guardians
+              should supervise use. If you believe we have collected data from an underage
+              child, contact <LegalMail /> for deletion.
+            </p>
+          ),
+        },
+        {
+          id: "rights",
+          title: "Your rights and choices",
+          body: (
+            <>
+              <p>
+                Depending on your location (for example EEA/UK, certain US states, India, or
+                other regions), you may have rights to:
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>Access and receive a copy of personal data</li>
+                <li>Correct inaccurate data</li>
+                <li>Delete data or close your account</li>
+                <li>Restrict or object to certain processing</li>
+                <li>Data portability</li>
+                <li>Withdraw consent where processing is consent-based</li>
+                <li>Appeal certain decisions or lodge a complaint with a supervisory authority</li>
+              </ul>
+              <p>
+                To exercise rights, email <LegalMail />. We may verify identity and deny
+                requests that are unlawful, excessive, or would compromise others’ privacy or
+                security. We do not sell personal information. Cookie controls are described in
+                the Cookies Policy.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "automated",
+          title: "Automated systems and profiling",
+          body: (
+            <p>
+              We use automated systems to recommend games, detect spam/cheating/abuse, and
+              support moderation. These systems may profile usage patterns to personalize the
+              feed or prioritize safety review. They are not intended to produce legal or
+              similarly significant effects solely by automated means without human involvement
+              where such decisions are restricted by law. You may contact us about significant
+              enforcement actions affecting your account.
+            </p>
+          ),
+        },
+        {
+          id: "changes",
           title: "Changes to this Policy",
           body: (
             <p>
-              We may update this Privacy Policy. The effective date above shows the current
-              version. Material changes may also be highlighted in the Privacy Center or
-              in-product. Continued use after an update means you accept the revised Policy.
+              We may update this Privacy Policy. The effective date shows the current version.
+              Material changes may also be noted in the Privacy Center or in-product notices.
+              Continued use after the effective date means you accept the updated Policy.
             </p>
           ),
         },
         {
+          id: "contact",
           title: "Contact",
           body: (
             <p>
-              Privacy questions, data rights requests, and policy notices: <LegalMail />.
-              More resources:{" "}
+              Privacy, data rights, and safety-data questions: <LegalMail />. Related pages:{" "}
               <a href="/privacy-center" className="font-medium text-brand-red underline-offset-4 hover:underline">
                 Privacy Center
+              </a>
+              ,{" "}
+              <a href="/terms" className="font-medium text-brand-red underline-offset-4 hover:underline">
+                Terms of Service
+              </a>
+              ,{" "}
+              <a href="/cookies" className="font-medium text-brand-red underline-offset-4 hover:underline">
+                Cookies Policy
               </a>
               .
             </p>

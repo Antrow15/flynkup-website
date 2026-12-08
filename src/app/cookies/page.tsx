@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookies Policy",
-  description: `Cookies Policy for ${siteConfig.name}: what cookies are, why we use them, essential vs optional cookies, and how to control them.`,
+  description: `Cookies Policy for ${siteConfig.name}: essential, preference, analytics, and security cookies for our social gaming website and apps.`,
   alternates: { canonical: "/cookies" },
 };
 
@@ -18,19 +18,14 @@ export default function CookiesPage() {
       overview={
         <>
           <p>
-            Cookies are small pieces of text used to store information on web browsers.
-            Cookies store and receive identifiers and other information on computers, phones,
-            and other devices. Other technologies — including data stored on your browser or
-            device, device identifiers, SDKs, pixels, and local storage — are used for
-            similar purposes. In this policy, we call all of these technologies “cookies”.
+            This Cookies Policy explains how {siteConfig.legalName} (“Flynk Up”, “we”, “us”,
+            or “our”) uses cookies and similar technologies on {siteConfig.url}, related web
+            pages, and in connection with our apps where web technologies, SDKs, or local
+            storage are used.
           </p>
           <p>
-            We use cookies if you visit {siteConfig.url}, use Flynk Up apps or related
-            Products, or interact with features that rely on our web technologies. Cookies
-            help us offer the Products to you and understand information we receive about
-            your use of the Services, whether or not you are logged in.
-          </p>
-          <p>
+            “Cookies” in this Policy means cookies, local storage, pixels, tags, SDKs, and
+            similar technologies that store or access information on your browser or device.
             Except as stated here, our{" "}
             <a href="/privacy" className="font-medium text-brand-red underline-offset-4 hover:underline">
               Privacy Policy
@@ -38,6 +33,10 @@ export default function CookiesPage() {
             applies to personal data collected via cookies. See also the{" "}
             <a href="/privacy-center" className="font-medium text-brand-red underline-offset-4 hover:underline">
               Privacy Center
+            </a>{" "}
+            and{" "}
+            <a href="/terms" className="font-medium text-brand-red underline-offset-4 hover:underline">
+              Terms of Service
             </a>
             .
           </p>
@@ -45,61 +44,70 @@ export default function CookiesPage() {
       }
       sections={[
         {
-          title: "Why we use cookies",
+          id: "what",
+          title: "What cookies are",
           body: (
             <>
               <p>
-                Cookies help us provide, protect, and improve Flynk Up — for example by
-                keeping you signed in, remembering preferences, measuring performance,
-                personalising discovery, and supporting a safer experience. We use:
+                Cookies are small pieces of text stored by your browser. They let websites
+                remember your device, session, or preferences. Similar technologies on mobile
+                can include SDK identifiers and on-device storage used for login, security,
+                analytics, and feature flags.
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong className="font-semibold text-foreground">Session cookies</strong> —
-                  deleted when you close your browser
+                  expire when you close the browser
                 </li>
                 <li>
                   <strong className="font-semibold text-foreground">Persistent cookies</strong> —
                   remain until they expire or you delete them
                 </li>
+                <li>
+                  <strong className="font-semibold text-foreground">First-party cookies</strong> —
+                  set by Flynk Up
+                </li>
+                <li>
+                  <strong className="font-semibold text-foreground">Third-party cookies</strong> —
+                  set by vendors that help us operate analytics, security, or infrastructure
+                </li>
               </ul>
-              <p>
-                The specific cookies we use may change as we improve the Products. Typical
-                purposes are listed below.
-              </p>
             </>
           ),
         },
         {
-          title: "Where we use cookies",
+          id: "why",
+          title: "Why we use cookies",
           body: (
-            <ul className="list-disc space-y-2 pl-5">
-              <li>On the Flynk Up website and logged-in web experiences</li>
-              <li>In connection with our apps where webviews or similar tech are used</li>
-              <li>On pages that load our scripts or embeds, where applicable</li>
-            </ul>
+            <p>
+              Cookies help us provide a signed-in social gaming experience, keep accounts
+              secure, remember settings, measure performance, improve the free Products, and
+              support safety systems that detect abuse or automated attacks. They are not used
+              to sell your personal data.
+            </p>
           ),
         },
         {
+          id: "types",
           title: "Types of cookies we use",
           subsections: [
             {
-              title: "Essential / strictly necessary",
+              title: "Strictly necessary / essential",
               body: (
                 <p>
-                  Required for core functions such as security, load balancing, authentication,
-                  fraud prevention, and remembering choices needed to deliver the page you
-                  requested. You cannot turn these off through our site without breaking the
-                  Service.
+                  Required for authentication, load balancing, CSRF/security tokens, fraud
+                  prevention, Ban enforcement signals at the edge where applicable, and
+                  delivering the page or API response you requested. The Service may not
+                  function if these are blocked.
                 </p>
               ),
             },
             {
-              title: "Functionality and customisation",
+              title: "Functionality and preferences",
               body: (
                 <p>
-                  Remember preferences such as theme (light/dark), language, and UI state so
-                  your experience stays consistent across visits.
+                  Remember theme (light/dark), language, UI state, and similar choices so your
+                  experience stays consistent across visits.
                 </p>
               ),
             },
@@ -107,83 +115,87 @@ export default function CookiesPage() {
               title: "Analytics and performance",
               body: (
                 <p>
-                  Help us understand how people use Flynk Up — which pages or features are
-                  used, error rates, and performance — so we can improve and improvise the
-                  free Products. Where required by law, non-essential analytics cookies are
-                  used only with appropriate consent or equivalent controls.
+                  Help us understand traffic, feature usage, errors, and latency so we can
+                  improve feed quality, game loading, and reliability. Where law requires
+                  consent for non-essential analytics, we will rely on consent or equivalent
+                  controls.
                 </p>
               ),
             },
             {
-              title: "Safety and security",
+              title: "Security and integrity",
               body: (
                 <p>
-                  Help detect abusive automated traffic, protect accounts, and maintain the
-                  integrity of login and API sessions.
+                  Help detect bots, credential stuffing, scraping, and other abusive automated
+                  traffic that can harm players or the platform.
                 </p>
               ),
             },
           ],
         },
         {
-          title: "Do other companies use cookies with Flynk Up?",
+          id: "where",
+          title: "Where cookies are used",
+          body: (
+            <ul className="list-disc space-y-2 pl-5">
+              <li>Flynk Up marketing and company website</li>
+              <li>Logged-in web experiences, if offered</li>
+              <li>In-app WebViews or embedded web content</li>
+              <li>Pages that load our scripts or embeds</li>
+            </ul>
+          ),
+        },
+        {
+          id: "partners",
+          title: "Other companies’ cookies",
           body: (
             <p>
-              Yes, in limited cases. Service providers (for example hosting, analytics, or
-              security partners) may set or read cookies to help us operate and improve the
-              Products. Those partners process data under contracts with us. Third-party
-              sites you visit outside Flynk Up have their own cookie practices — review their
-              policies separately.
+              Hosting, analytics, security, or measurement partners may set or read cookies
+              to provide services to us under contract. They are not permitted to use Flynk Up
+              cookie data to sell your identity. Third-party websites outside Flynk Up have
+              their own cookie policies.
             </p>
           ),
         },
         {
+          id: "controls",
           title: "How you can control cookies",
           body: (
             <>
-              <p>You can control cookies through:</p>
               <ul className="list-disc space-y-2 pl-5">
-                <li>Browser settings — block or delete cookies (blocking essential cookies may break login)</li>
-                <li>Device settings — limit ad/device identifiers and app tracking where the OS provides controls</li>
-                <li>In-product settings — theme and similar preferences stored locally</li>
+                <li>Browser settings — block or delete cookies (essential cookies may break login)</li>
+                <li>Private/incognito mode — limits persistent storage</li>
+                <li>Device settings — limit tracking/advertising IDs where the OS allows</li>
+                <li>In-product preferences — theme and similar settings stored locally</li>
                 <li>
-                  Privacy requests — contact <LegalMail /> for questions about cookie-related
-                  processing
+                  Contact <LegalMail /> for questions about cookie-related processing
                 </li>
               </ul>
               <p>
-                If you clear cookies, you may need to sign in again and re-select preferences.
+                Clearing cookies may sign you out and reset preferences. It does not delete
+                your full account data on our servers — use in-app account controls or email
+                us for account deletion requests.
               </p>
             </>
           ),
         },
         {
-          title: "Changes to this Cookies Policy",
+          id: "changes",
+          title: "Changes",
           body: (
             <p>
-              We may update this Cookies Policy as our Products and cookie practices evolve.
-              The effective date above shows the current version. Continued use after changes
-              means you acknowledge the updated policy.
+              We may update this Cookies Policy as our Products evolve. The effective date
+              above shows the current version. Continued use after changes means you
+              acknowledge the updated Policy.
             </p>
           ),
         },
         {
+          id: "contact",
           title: "Contact",
           body: (
             <p>
-              Cookie and privacy questions: <LegalMail />. Related documents:{" "}
-              <a href="/privacy" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                Privacy Policy
-              </a>
-              ,{" "}
-              <a href="/privacy-center" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                Privacy Center
-              </a>
-              ,{" "}
-              <a href="/terms" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                Terms of Service
-              </a>
-              .
+              Cookie questions: <LegalMail />.
             </p>
           ),
         },

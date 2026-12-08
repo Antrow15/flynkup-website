@@ -5,49 +5,57 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Center",
-  description: `Flynk Up Privacy Center — Policies, Terms of Service, Cookies Policy, and your privacy choices.`,
+  description: `Flynk Up Privacy Center — Terms of Service, Privacy Policy, Cookies Policy, safety, violence in games, bans, and your privacy choices.`,
   alternates: { canonical: "/privacy-center" },
 };
 
 const cards = [
   {
+    href: "/terms",
+    title: "Terms of Service",
+    body: "Full User Agreement: eligibility worldwide, free access, accounts, social gaming rules, violent/mature Game Content, detailed bans, fair play, licences, moderation, and liability.",
+  },
+  {
     href: "/privacy",
     title: "Privacy Policy",
-    body: "How we collect, use, share, retain, and protect personal data across our free website and apps — including product improvement and worldwide users.",
+    body: "What we collect across social + gaming (profiles, play data, messages metadata, safety signals), how we use it to operate and improve Flynk Up, sharing, retention, and your rights.",
   },
   {
     href: "/cookies",
     title: "Cookies Policy",
-    body: "What cookies and similar technologies are, why we use them, which are essential, and how you can control them in your browser or device.",
-  },
-  {
-    href: "/terms",
-    title: "Terms of Service",
-    body: "The binding User Agreement for Flynk Up: eligibility worldwide, free access, your commitments, content licences, suspension, and liability limits.",
+    body: "Essential, preference, analytics, and security cookies — why we use them and how to control them in your browser or device.",
   },
   {
     href: `mailto:${siteConfig.email}`,
-    title: "Contact privacy & support",
-    body: `Email ${siteConfig.email} for data rights requests, privacy questions, policy notices, or account help.`,
+    title: "Contact & data requests",
+    body: `Email ${siteConfig.email} for privacy rights, Ban questions, safety reports that need escalation, or policy notices.`,
   },
 ] as const;
 
 const highlights = [
   {
-    title: "Free to use",
-    body: "Flynk Up apps and core services are free. There is no paid app purchase required to create an account or use the main platform.",
+    title: "Free social gaming",
+    body: "Core apps and Services are free. We still process data needed to run a secure, personalized playable feed and social features.",
+  },
+  {
+    title: "Games may include violence",
+    body: "Some games depict combat, weapons, fantasy harm, or other mature themes as entertainment. Real-world threats, gore posts, and violent crime content are banned under the Terms.",
+  },
+  {
+    title: "Strict bans for abuse",
+    body: "Illegal activity, exploitation of minors, hate, harassment, cheating, malware, Ban evasion, and doxxing can result in temporary or permanent Ban without refund (the Service is free).",
+  },
+  {
+    title: "Safety processing",
+    body: "We may use automated systems and human review on reports, metadata, and User Content to enforce rules, apply age gates, and protect the community.",
   },
   {
     title: "Data used to improve",
-    body: "We use account, gameplay, device, and usage data to operate, secure, personalize, and improvise our products — recommendations, reliability, safety, and new features.",
-  },
-  {
-    title: "Worldwide access",
-    body: "Flynk Up is offered worldwide where lawful. Your information may be processed in countries other than where you live so we can run a global service.",
+    body: "Gameplay, device, and usage data help us improvise recommendations, reliability, anti-cheat, and new features worldwide.",
   },
   {
     title: "Your choices",
-    body: "You can request access, correction, or deletion where law allows, manage cookies in your browser, and review our full policies any time from this Center.",
+    body: "Request access, correction, or deletion where law allows; manage cookies in your browser; review full policies any time from this Center.",
   },
 ] as const;
 
@@ -61,25 +69,22 @@ export default function PrivacyCenterPage() {
             Privacy Center
           </p>
           <h1 className="font-display mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Your privacy hub for Flynk Up
+            Privacy, safety, and agreements for Flynk Up
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
-            This Privacy Center collects our company agreements and privacy materials in
-            one place — similar in depth to the policy centres used by major platforms,
-            written for Flynk Up’s free social gaming products. Read the overview below,
-            then open the full documents for complete terms.
+            This Privacy Center is the company hub for Flynk Up’s legal and privacy
+            materials — written for a social network built around games. It covers free
+            access, worldwide use, mature or violent Game Content, Community Standards and
+            bans, and how we process data to operate and improve the Products.
           </p>
 
           <section className="mt-14">
             <h2 className="font-display text-2xl font-semibold tracking-tight">
               At a glance
             </h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {highlights.map((item) => (
-                <article
-                  key={item.title}
-                  className="border-t border-border pt-5"
-                >
+                <article key={item.title} className="border-t border-border pt-5">
                   <h3 className="font-display text-lg font-semibold tracking-tight">
                     {item.title}
                   </h3>
@@ -105,14 +110,29 @@ export default function PrivacyCenterPage() {
                   <p className="font-display text-xl font-semibold tracking-tight group-hover:text-brand-red">
                     {card.title}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {card.body}
-                  </p>
-                  <p className="mt-4 text-sm font-medium text-brand-red">
-                    Open →
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{card.body}</p>
+                  <p className="mt-4 text-sm font-medium text-brand-red">Open →</p>
                 </a>
               ))}
+            </div>
+          </section>
+
+          <section className="mt-16 max-w-3xl">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
+              Safety, violence, and bans
+            </h2>
+            <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+              <p>
+                Entertainment violence inside games may appear on Flynk Up. Content that
+                threatens real people, glorifies real-world violent crime, exploits minors,
+                or shares graphic real-world gore is prohibited. We may remove Content,
+                restrict features, or Ban accounts as described in the Terms of Service.
+              </p>
+              <p>
+                Parents and guardians should supervise minors and decide whether mature or
+                violent games are appropriate. Age gates and labels may apply; do not bypass
+                them.
+              </p>
             </div>
           </section>
 
@@ -122,27 +142,16 @@ export default function PrivacyCenterPage() {
             </h2>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
               <p>
-                Depending on where you live, you may have rights to access, correct,
-                delete, export, or restrict processing of personal data, or to object to
-                certain processing. To make a request, email{" "}
+                Depending on where you live, you may request access, correction, deletion,
+                export, or restriction of personal data. Email{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="font-medium text-brand-red underline-offset-4 hover:underline"
                 >
                   {siteConfig.email}
                 </a>{" "}
-                with enough detail for us to verify your identity and locate your account.
-              </p>
-              <p>
-                For cookie controls, see the{" "}
-                <a href="/cookies" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                  Cookies Policy
-                </a>
-                . For full processing details, see the{" "}
-                <a href="/privacy" className="font-medium text-brand-red underline-offset-4 hover:underline">
-                  Privacy Policy
-                </a>
-                .
+                with enough detail to verify your account. For cookies, see the Cookies
+                Policy. For full processing details, see the Privacy Policy.
               </p>
             </div>
           </section>
